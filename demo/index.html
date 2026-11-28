@@ -105,22 +105,23 @@
        *
        */
 
-      const app = new PIXI.Application({ width: 800, height: 450 })
+      const app = new PIXI.Application()
+      await app.init({ width: 800, height: 450 })
       // The demo has no Pixi interactions. Let touch drags scroll the page.
-      app.renderer.plugins.interaction.autoPreventDefault = false
-      app.view.style.touchAction = 'pan-y'
+      app.renderer.events.autoPreventDefault = false
+      app.canvas.style.touchAction = 'pan-y'
       const wrapper = document.getElementById('wrapper')
-      wrapper.appendChild(app.view)
+      wrapper.appendChild(app.canvas)
 
-      const pixi_box = PIXI.Sprite.from('img/box.png')
-      const pixi_ball = PIXI.Sprite.from('img/ball.png')
-      const pixi_platform = PIXI.Sprite.from('img/platform.png')
+      const pixi_box = new PIXI.Sprite(await PIXI.Assets.load('img/box.png'))
+      const pixi_ball = new PIXI.Sprite(await PIXI.Assets.load('img/ball.png'))
+      const pixi_platform = new PIXI.Sprite(await PIXI.Assets.load('img/platform.png'))
 
       /**
        * Cartoon jungle vector created by brgfx (https://www.freepik.com/brgfx)
        * https://www.freepik.com/vectors/cartoon-jungle
        */
-      const pixi_background = PIXI.Sprite.from('img/background.jpg')
+      const pixi_background = new PIXI.Sprite(await PIXI.Assets.load('img/background.jpg'))
 
       app.stage.addChild(pixi_background, pixi_box, pixi_ball, pixi_platform)
 
@@ -175,16 +176,17 @@
       physics.add.collider(ball, platform)
 
       // images (PixiJS)
-      const app = new PIXI.Application({ width: WIDTH, height: HEIGHT })
+      const app = new PIXI.Application()
+      await app.init({ width: WIDTH, height: HEIGHT })
       // The demo has no Pixi interactions. Let touch drags scroll the page.
-      app.renderer.plugins.interaction.autoPreventDefault = false
-      app.view.style.touchAction = 'pan-y'
-      document.getElementById('combined-pixi').appendChild(app.view)
+      app.renderer.events.autoPreventDefault = false
+      app.canvas.style.touchAction = 'pan-y'
+      document.getElementById('combined-pixi').appendChild(app.canvas)
 
-      const pixi_background = PIXI.Sprite.from('img/background.jpg')
-      const pixi_box = PIXI.Sprite.from('img/box.png')
-      const pixi_ball = PIXI.Sprite.from('img/ball.png')
-      const pixi_platform = PIXI.Sprite.from('img/platform.png')
+      const pixi_background = new PIXI.Sprite(await PIXI.Assets.load('img/background.jpg'))
+      const pixi_box = new PIXI.Sprite(await PIXI.Assets.load('img/box.png'))
+      const pixi_ball = new PIXI.Sprite(await PIXI.Assets.load('img/ball.png'))
+      const pixi_platform = new PIXI.Sprite(await PIXI.Assets.load('img/platform.png'))
 
       app.stage.addChild(pixi_background, pixi_box, pixi_ball, pixi_platform)
 

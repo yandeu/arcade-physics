@@ -133,23 +133,24 @@
 
       const bodies = [ball, box]
 
-      const app = new PIXI.Application({ width: WIDTH, height: HEIGHT })
+      const app = new PIXI.Application()
+      await app.init({ width: WIDTH, height: HEIGHT })
       // The demo has no Pixi interactions. Let touch drags scroll the page.
-      app.renderer.plugins.interaction.autoPreventDefault = false
-      app.view.style.touchAction = 'pan-y'
-      document.getElementById('tilesPixi').appendChild(app.view)
+      app.renderer.events.autoPreventDefault = false
+      app.canvas.style.touchAction = 'pan-y'
+      document.getElementById('tilesPixi').appendChild(app.canvas)
 
       // Wait for the tileset image so frames can be cut from it.
-      const base = PIXI.BaseTexture.from(SHEET)
-      if (!base.valid) {
-        await new Promise(resolve => base.once('loaded', resolve))
-      }
+      const sheetTexture = await PIXI.Assets.load(SHEET)
 
       const frame = gid => {
         const index = gid - 1
         const col = index % SHEET_COLUMNS
         const row = Math.floor(index / SHEET_COLUMNS)
-        return new PIXI.Texture(base, new PIXI.Rectangle(col * TILE_SIZE, row * TILE_SIZE, TILE_SIZE, TILE_SIZE))
+        return new PIXI.Texture({
+          source: sheetTexture.source,
+          frame: new PIXI.Rectangle(col * TILE_SIZE, row * TILE_SIZE, TILE_SIZE, TILE_SIZE)
+        })
       }
 
       // draw every non-empty cell of the map, not only the solid tiles
@@ -164,8 +165,8 @@
       })
 
       // the ball and box are added after the tiles, so they draw on top
-      const ballSprite = PIXI.Sprite.from('img/ball.png')
-      const boxSprite = PIXI.Sprite.from('img/box.png')
+      const ballSprite = new PIXI.Sprite(await PIXI.Assets.load('img/ball.png'))
+      const boxSprite = new PIXI.Sprite(await PIXI.Assets.load('img/box.png'))
       app.stage.addChild(ballSprite, boxSprite)
 
       let tick = 0
