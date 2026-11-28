@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arcade Physics Bundles</title>
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <header class="site-nav">
+      <a class="brand" href="index.html">Arcade Physics</a>
+      <nav>
+        <a href="index.html">Demo</a>
+        <a href="tilemap.html">Tilemap</a>
+        <a href="server.html">Node / Bun</a>
+        <a href="bundles.html" aria-current="page">Bundles</a>
+        <a href="https://github.com/yandeu/arcade-physics#readme">Docs</a>
+        <a href="https://www.npmjs.com/package/arcade-physics">npm</a>
+        <a href="https://github.com/yandeu/arcade-physics">GitHub</a>
+      </nav>
+    </header>
+    <main class="content">
+      <h1>Bundles</h1>
+      <p>
+        Arcade Physics ships two prebuilt bundles for use without npm. Each one contains the whole library, including
+        Phaser's physics code and eventemitter3, so no other file is needed. The files are in the
+        <a href="https://github.com/yandeu/arcade-physics/tree/main/bundles">bundles folder on GitHub</a>.
+      </p>
+
+      <h2>UMD: <code>arcade-physics.umd.min.js</code></h2>
+      <p>
+        A UMD script for a plain <code>&lt;script&gt;</code> tag. It sets the global <code>ArcadePhysics</code>. With an
+        AMD or CommonJS loader present, it registers with that loader instead.
+      </p>
+      <pre><code>&lt;script src="arcade-physics.umd.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  ArcadePhysics.LoadArcadePhysics({ width: 800, height: 450 }).then(physics => {
+    // use physics here
+  })
+&lt;/script&gt;</code></pre>
+
+      <h2>ESM: <code>arcade-physics.esm.min.js</code></h2>
+      <p>
+        An ES module for <code>&lt;script type="module"&gt;</code>. Import the names you need directly.
+      </p>
+      <pre><code>&lt;script type="module"&gt;
+  import { LoadArcadePhysics } from './arcade-physics.esm.min.js'
+  const physics = await LoadArcadePhysics({ width: 800, height: 450 })
+&lt;/script&gt;</code></pre>
+
+      <h2>Which one to use</h2>
+      <p>
+        Use the UMD bundle if your page loads scripts with plain <code>&lt;script&gt;</code> tags. Use the ESM bundle if
+        your page uses <code>import</code> statements in modules.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <nav>
+        <a href="index.html">Demo</a>
+        <a href="tilemap.html">Tilemap</a>
+        <a href="server.html">Node / Bun</a>
+        <a href="bundles.html">Bundles</a>
+        <a href="https://github.com/yandeu/arcade-physics#readme">Docs</a>
+        <a href="https://github.com/yandeu/arcade-physics/issues">Issues</a>
+        <a href="https://github.com/yandeu/arcade-physics/blob/main/LICENSE">MIT License</a>
+        <a href="https://html2app.dev/tools/arcade-physics">html2app</a>
+      </nav>
+      <p>© 2026 <a href="https://github.com/yandeu">Yannick Deubel</a>. MIT licensed.</p>
+    </footer>
+  </body>
+</html>
