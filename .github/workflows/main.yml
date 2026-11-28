@@ -65,6 +65,7 @@ jobs:
       # The root page redirects to the demo.
       - name: Assemble site
         run: |
+          mkdir -p _site
           cp -r demo _site/demo
           cp -r bundles _site/bundles
           cat > _site/index.html <<'EOF'
