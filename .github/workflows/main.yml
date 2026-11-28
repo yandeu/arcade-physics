@@ -61,13 +61,12 @@ jobs:
       - name: Build
         run: npm run build
 
-      # The demos load ../dist/arcade-physics.min.js, so the site keeps demo/ and dist/
-      # side by side. The root page redirects to the demo.
+      # The demos load ../bundles/, so the site keeps demo/ and bundles/ side by side.
+      # The root page redirects to the demo.
       - name: Assemble site
         run: |
-          mkdir -p _site/dist
           cp -r demo _site/demo
-          cp dist/arcade-physics.min.js dist/arcade-physics.min.js.map _site/dist/
+          cp -r bundles _site/bundles
           cat > _site/index.html <<'EOF'
           <!DOCTYPE html>
           <html lang="en">
