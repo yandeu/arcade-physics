@@ -11,3 +11,5 @@
 !dist/index.d.ts
 !dist/ArcadePhysics.d.mts
 !dist/ArcadeTilemap.d.mts
+!bundles/
+!bundles/**

@@ -4,6 +4,8 @@
   "description": "Standalone 2D Arcade Physics for JavaScript games, based on Phaser's Arcade Physics. Supports AABB and circle bodies, collisions, overlaps, and tilemaps.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "unpkg": "bundles/arcade-physics.umd.min.js",
+  "jsdelivr": "bundles/arcade-physics.umd.min.js",
   "type": "module",
   "scripts": {
     "init": "git submodule update --init",

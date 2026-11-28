@@ -44,39 +44,106 @@ npm i arcade-physics
 ## Usage
 
 ```js
-import { LoadArcadePhysics } from 'arcade-physics'
+import { LoadArcadePhysics } from "arcade-physics";
 
 const physics = await LoadArcadePhysics({
   width: 800,
   height: 450,
-  gravity: { x: 0, y: 300 }
-})
+  gravity: { x: 0, y: 300 },
+});
 
-const box = physics.add.body(20, 20, 64, 64)
-box.setBounce(0.6)
-box.setCollideWorldBounds(true)
+const box = physics.add.body(20, 20, 64, 64);
+box.setBounce(0.6);
+box.setCollideWorldBounds(true);
 
-const platform = physics.add.staticBody(60, 350, 160, 32)
-physics.add.collider(box, platform)
+const platform = physics.add.staticBody(60, 350, 160, 32);
+physics.add.collider(box, platform);
 
-let tick = 0
+let tick = 0;
 setInterval(() => {
-  physics.world.update(tick * 1000, 1000 / 60)
-  physics.world.postUpdate()
-  tick++
-}, 16)
+  physics.world.update(tick * 1000, 1000 / 60);
+  physics.world.postUpdate();
+  tick++;
+}, 16);
 ```
 
 For a complete example, see the config and setup in [`demo/index.html`](demo/index.html).
+
+## Bundles (without npm)
+
+If your page is not built with a bundler, use one of the prebuilt bundles. Each bundle contains the whole library, including Phaser's physics code.
+
+| File                                | Format | Use it with                                    |
+| ----------------------------------- | ------ | ---------------------------------------------- |
+| `bundles/arcade-physics.esm.min.js` | ESM    | `<script type="module">`                       |
+| `bundles/arcade-physics.umd.min.js` | UMD    | `<script>`, exposes the global `ArcadePhysics` |
+
+The bundles do not include TypeScript declarations. Use the npm package for types.
+
+Download a bundle into the same folder as your HTML page:
+
+```sh
+curl -O https://unpkg.com/arcade-physics/bundles/arcade-physics.umd.min.js
+```
+
+### Plain HTML with the UMD bundle
+
+```html
+<!DOCTYPE html>
+<html>
+  <body>
+    <script src="arcade-physics.umd.min.js"></script>
+    <script>
+      ArcadePhysics.LoadArcadePhysics({
+        width: 800,
+        height: 450,
+        gravity: { x: 0, y: 300 },
+      }).then((physics) => {
+        const box = physics.add.body(20, 20, 64, 64);
+        console.log("box", box.x, box.y);
+      });
+    </script>
+  </body>
+</html>
+```
+
+### Plain HTML with the ESM bundle
+
+`index.html`:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <body>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
+```
+
+`app.js` (same folder, next to `arcade-physics.esm.min.js`):
+
+```js
+import { LoadArcadePhysics } from "./arcade-physics.esm.min.js";
+
+const physics = await LoadArcadePhysics({
+  width: 800,
+  height: 450,
+  gravity: { x: 0, y: 300 },
+});
+const box = physics.add.body(20, 20, 64, 64);
+console.log("box", box.x, box.y);
+```
+
+The ESM bundle must be served over HTTP(S), because browsers block module scripts loaded from `file://`. The UMD bundle works when you open the HTML file directly.
 
 ## Development
 
 ```sh
 git clone https://github.com/yandeu/arcade-physics.git
 cd arcade-physics
-npm run init      # fetches the pinned Phaser source into src/phaser (.gitmodules uses an SSH URL)
+npm run init      # fetches the pinned Phaser source into src/phaser
 npm install
-npm run build     # writes dist/index.js, dist/index.d.ts, and dist/arcade-physics.min.js
+npm run build     # writes dist/ (npm entry and types), dist/arcade-physics.min.js, and bundles/
 npm test
 ```
 
