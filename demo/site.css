@@ -233,3 +233,10 @@ body.page-server .caption {
   color: #c9cbd6;
   text-align: center;
 }
+/* Bundles page (bundles.html): links in the content use the same color as the navigation. */
+body.page-bundles a {
+  color: #8be9fd;
+}
+body.page-bundles a:hover {
+  text-decoration: underline;
+}
